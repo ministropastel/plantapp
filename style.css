@@ -1,0 +1,343 @@
+/* Variables de Color (Paleta Verde) */
+:root {
+    --primary-green: #4CAF50;
+    --dark-green: #388E3C;
+    --light-green: #C8E6C9;
+    --text-dark: #212121;
+    --text-light: #757575;
+    --background: #F5F5F5;
+    --white: #FFFFFF;
+    --border-light: #E0E0E0;
+    --danger: #D32F2F;
+}
+
+/* Reseteo Básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-dark);
+    overscroll-behavior: none; /* Evita rebote en móviles */
+}
+
+/* Estructura de Vistas */
+.view {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Pantalla de Configuración Inicial */
+#setup-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+#setup-screen .card {
+    text-align: center;
+}
+
+.emoji-header {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.small-text {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 12px;
+}
+
+/* Contenedor Principal de la App */
+#main-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-light);
+    width: 100%;
+}
+
+.logo-placeholder {
+    font-weight: bold;
+    color: var(--primary-green);
+    font-size: 1.2rem;
+}
+
+#plant-selector {
+    flex-grow: 1;
+    margin: 0 16px;
+    padding: 8px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--background);
+}
+
+main {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    overflow-y: auto; /* Permite scroll */
+    padding: 16px;
+    padding-bottom: 80px; /* Espacio para la nav inferior */
+}
+
+.content-view {
+    display: block;
+}
+
+/* Navegación Inferior */
+nav {
+    display: flex;
+    justify-content: space-around;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    border-top: 1px solid var(--border-light);
+    padding: 8px 0;
+}
+
+.nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.nav-btn .material-symbols-outlined {
+    font-size: 1.5rem;
+}
+
+.nav-btn.active {
+    color: var(--primary-green);
+}
+
+/* Estilo de Widgets (Dashboard) */
+.widget, .card {
+    background-color: var(--white);
+    border-radius: 16px; /* Diseño redondeado */
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.widget.large.status {
+    text-align: center;
+    position: relative;
+    padding-top: 24px;
+}
+
+.widget.large h3 {
+    margin-bottom: 8px;
+}
+
+.widget.large #general-status {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.widget.large #status-emoji {
+    font-size: 3rem;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    opacity: 0.8;
+}
+
+.widget-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.widget {
+    text-align: center;
+}
+
+.widget-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.widget h4 {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.widget p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark-green);
+}
+
+/* Botones */
+button {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--primary-green);
+}
+
+.icon-btn .material-symbols-outlined {
+    font-size: 2rem;
+}
+
+.primary-btn, #setup-screen button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    color: var(--white);
+    background-color: var(--primary-green);
+    border: none;
+    border-radius: 12px;
+    margin-top: 16px;
+}
+
+.primary-btn:hover, #setup-screen button:hover {
+    background-color: var(--dark-green);
+}
+
+.danger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    color: var(--danger);
+    background-color: transparent;
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    margin-top: 24px;
+}
+
+/* Página de Ajustes */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    padding: 18px 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.setting-item:hover {
+    background: #fafafa;
+}
+
+.setting-item span:last-child {
+    color: var(--text-light);
+}
+
+/* Modal de IA */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+#ai-result h4 {
+    color: var(--primary-green);
+    margin-top: 16px;
+    margin-bottom: 4px;
+}
+
+#ai-result p {
+    line-height: 1.5;
+}
+
+#ai-loading {
+    text-align: center;
+    padding: 20px;
+}
+.spinner {
+    border: 4px solid var(--light-green);
+    border-top: 4px solid var(--primary-green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 16px auto 0;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Placeholder Gráfica */
+.placeholder-graph {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    background: var(--background);
+    border-radius: 8px;
+    margin-top: 16px;
+    color: var(--text-light);
+    font-style: italic;
+}

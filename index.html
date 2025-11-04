@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Planta Smart (Simulado)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+
+    <div id="setup-screen" class="view">
+        <div class="card">
+            <span class="emoji-header">🪴</span>
+            <h2>Bienvenido</h2>
+            <p>Parece que no tienes ninguna planta configurada. ¡Empecemos!</p>
+            <button id="add-first-plant-btn" class="primary-btn">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                Configurar mi primera planta
+            </button>
+            <p class="small-text">Simularemos la toma de una foto y la detección con IA.</p>
+        </div>
+    </div>
+
+    <div id="main-app" class="view hidden">
+        
+        <header>
+            <div class="logo-placeholder"></div>
+            <select id="plant-selector"></select>
+            <button id="add-plant-btn" class="icon-btn">
+                <span class="material-symbols-outlined">add_circle</span>
+            </button>
+        </header>
+
+        <main id="main-content">
+
+            <div id="dashboard-view" class="content-view">
+                <div class="widget large status">
+                    <h3>Estado General</h3>
+                    <p id="general-status">¡Todo en orden!</p>
+                    <span id="status-emoji">😊</span>
+                </div>
+
+                <div class="widget-grid">
+                    <div class="widget">
+                        <span class="widget-icon">💧</span>
+                        <h4>Humedad Suelo</h4>
+                        <p id="data-soil-moisture">--%</p>
+                    </div>
+                    <div class="widget">
+                        <span class="widget-icon">🌊</span>
+                        <h4>Nivel Riego</h4>
+                        <p id="data-water-level">--%</p>
+                    </div>
+                    <div class="widget">
+                        <span class="widget-icon">☀️</span>
+                        <h4>Luz</h4>
+                        <p id="data-light">-- lux</p>
+                    </div>
+                    <div class="widget">
+                        <span class="widget-icon">🌡️</span>
+                        <h4>Temp. Ambiente</h4>
+                        <p id="data-ambient-temp">--°C</p>
+                    </div>
+                    <div class="widget">
+                        <span class="widget-icon">🌱</span>
+                        <h4>Temp. Suelo</h4>
+                        <p id="data-soil-temp">--°C</p>
+                    </div>
+                    <div class="widget">
+                        <span class="widget-icon">🧪</span>
+                        <h4>Nutrientes (EC)</h4>
+                        <p id="data-ec">-- µS/cm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="plant-status-view" class="content-view hidden">
+                <h2>Estado de la Planta</h2>
+                <button id="assess-ai-btn" class="primary-btn">
+                    <span class="material-symbols-outlined">psychology</span>
+                    Valorar con IA (Simulado)
+                </button>
+
+                <div class="card">
+                    <h3>🌿 Cuidados Básicos</h3>
+                    <p id="care-info">Aquí se mostrarán los cuidados básicos para tu planta...</p>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Gráficas</h3>
+                    <p>Aquí irían las gráficas de datos históricos.</p>
+                    <div class="placeholder-graph">[     Grafica de Humedad     ]</div>
+                </div>
+            </div>
+
+            <div id="settings-view" class="content-view hidden">
+                <h2>Ajustes</h2>
+                <div class="setting-item">
+                    <span>Perfil de la Planta</span>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </div>
+                <div class="setting-item">
+                    <span>Ajuste de Umbrales (Avanzado)</span>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </div>
+                <div class="setting-item">
+                    <span>Gestor de Notificaciones</span>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </div>
+                <div class="setting-item">
+                    <span>Configuración del Dispositivo (Wi-Fi)</span>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </div>
+                
+                <button id="delete-plant-btn" class="danger-btn">
+                    <span class="material-symbols-outlined">delete</span>
+                    Eliminar esta planta
+                </button>
+            </div>
+
+        </main>
+
+        <nav>
+            <button class="nav-btn active" data-view="dashboard-view">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" data-view="plant-status-view">
+                <span class="material-symbols-outlined">local_florist</span>
+                <span>Estado</span>
+            </button>
+            <button class="nav-btn" data-view="settings-view">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Ajustes</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="ai-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="material-symbols-outlined close-btn" id="close-modal-btn">close</span>
+            <h3>🤖 Diagnóstico de la IA</h3>
+            <div id="ai-result">
+                <h4>Problema:</h4>
+                <p id="diag-problema">...</p>
+                <h4>Recomendaciones Específicas:</h4>
+                <p id="diag-recomendaciones">...</p>
+                <h4>Recomendaciones Generales:</h4>
+                <p id="diag-generales">...</p>
+            </div>
+            <div id="ai-loading" class="hidden">
+                <p>Analizando... 🧠</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
