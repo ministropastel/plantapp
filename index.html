@@ -9,6 +9,8 @@
 </head>
 <body>
 
+    <div id="notification-container"></div>
+
     <div id="setup-screen" class="view">
         <div class="card">
             <span class="emoji-header">🪴</span>
@@ -25,7 +27,7 @@
     <div id="main-app" class="view hidden">
         
         <header>
-            <div class="logo-placeholder"></div>
+            <div class="logo-placeholder">TuLogo</div>
             <select id="plant-selector"></select>
             <button id="add-plant-btn" class="icon-btn">
                 <span class="material-symbols-outlined">add_circle</span>
@@ -42,36 +44,12 @@
                 </div>
 
                 <div class="widget-grid">
-                    <div class="widget">
-                        <span class="widget-icon">💧</span>
-                        <h4>Humedad Suelo</h4>
-                        <p id="data-soil-moisture">--%</p>
-                    </div>
-                    <div class="widget">
-                        <span class="widget-icon">🌊</span>
-                        <h4>Nivel Riego</h4>
-                        <p id="data-water-level">--%</p>
-                    </div>
-                    <div class="widget">
-                        <span class="widget-icon">☀️</span>
-                        <h4>Luz</h4>
-                        <p id="data-light">-- lux</p>
-                    </div>
-                    <div class="widget">
-                        <span class="widget-icon">🌡️</span>
-                        <h4>Temp. Ambiente</h4>
-                        <p id="data-ambient-temp">--°C</p>
-                    </div>
-                    <div class="widget">
-                        <span class="widget-icon">🌱</span>
-                        <h4>Temp. Suelo</h4>
-                        <p id="data-soil-temp">--°C</p>
-                    </div>
-                    <div class="widget">
-                        <span class="widget-icon">🧪</span>
-                        <h4>Nutrientes (EC)</h4>
-                        <p id="data-ec">-- µS/cm</p>
-                    </div>
+                    <div class="widget"><span class="widget-icon">💧</span><h4>Humedad Suelo</h4><p id="data-soil-moisture">--%</p></div>
+                    <div class="widget"><span class="widget-icon">🌊</span><h4>Nivel Riego</h4><p id="data-water-level">--%</p></div>
+                    <div class="widget"><span class="widget-icon">☀️</span><h4>Luz</h4><p id="data-light">-- lux</p></div>
+                    <div class="widget"><span class="widget-icon">🌡️</span><h4>Temp. Ambiente</h4><p id="data-ambient-temp">--°C</p></div>
+                    <div class="widget"><span class="widget-icon">🌱</span><h4>Temp. Suelo</h4><p id="data-soil-temp">--°C</p></div>
+                    <div class="widget"><span class="widget-icon">🧪</span><h4>Nutrientes (EC)</h4><p id="data-ec">-- µS/cm</p></div>
                 </div>
             </div>
 
@@ -96,20 +74,22 @@
 
             <div id="settings-view" class="content-view hidden">
                 <h2>Ajustes</h2>
-                <div class="setting-item">
+                
+                <div class="card recovery-section">
+                    <h3>🚑 Mantenimiento</h3>
+                    <p class="small-text">Si los niveles están bajos, usa esto para simular riego y cuidado.</p>
+                    <button id="recover-plant-btn" class="recover-btn">
+                        <span class="material-symbols-outlined">healing</span>
+                        Regar y Recuperar Planta
+                    </button>
+                </div>
+
+                <div id="go-to-profile-btn" class="setting-item">
                     <span>Perfil de la Planta</span>
                     <span class="material-symbols-outlined">chevron_right</span>
                 </div>
                 <div class="setting-item">
                     <span>Ajuste de Umbrales (Avanzado)</span>
-                    <span class="material-symbols-outlined">chevron_right</span>
-                </div>
-                <div class="setting-item">
-                    <span>Gestor de Notificaciones</span>
-                    <span class="material-symbols-outlined">chevron_right</span>
-                </div>
-                <div class="setting-item">
-                    <span>Configuración del Dispositivo (Wi-Fi)</span>
                     <span class="material-symbols-outlined">chevron_right</span>
                 </div>
                 
@@ -119,21 +99,35 @@
                 </button>
             </div>
 
+            <div id="profile-view" class="content-view hidden">
+                <div class="profile-header">
+                    <button id="back-to-settings-btn" class="icon-btn back-btn">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <h2>Perfil de la Planta</h2>
+                </div>
+                
+                <div class="card">
+                    <h3 id="profile-plant-name">Nombre</h3>
+                    <p id="profile-plant-care">Cuidados</p>
+                </div>
+
+                <h3>Parámetros Ideales</h3>
+                <div class="card profile-thresholds">
+                    <div class="threshold-item"><span>💧 Humedad</span><strong id="profile-moisture">--%</strong></div>
+                    <div class="threshold-item"><span>☀️ Luz</span><strong id="profile-light">-- lux</strong></div>
+                    <div class="threshold-item"><span>🌡️ T. Ambiente</span><strong id="profile-ambient-temp">--°C</strong></div>
+                    <div class="threshold-item"><span>🌱 T. Suelo</span><strong id="profile-soil-temp">--°C</strong></div>
+                    <div class="threshold-item"><span>🧪 Nutrientes</span><strong id="profile-ec">-- µS/cm</strong></div>
+                </div>
+            </div>
+
         </main>
 
         <nav>
-            <button class="nav-btn active" data-view="dashboard-view">
-                <span class="material-symbols-outlined">dashboard</span>
-                <span>Dashboard</span>
-            </button>
-            <button class="nav-btn" data-view="plant-status-view">
-                <span class="material-symbols-outlined">local_florist</span>
-                <span>Estado</span>
-            </button>
-            <button class="nav-btn" data-view="settings-view">
-                <span class="material-symbols-outlined">settings</span>
-                <span>Ajustes</span>
-            </button>
+            <button class="nav-btn active" data-view="dashboard-view"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></button>
+            <button class="nav-btn" data-view="plant-status-view"><span class="material-symbols-outlined">local_florist</span><span>Estado</span></button>
+            <button class="nav-btn" data-view="settings-view"><span class="material-symbols-outlined">settings</span><span>Ajustes</span></button>
         </nav>
     </div>
 

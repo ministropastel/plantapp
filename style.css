@@ -341,3 +341,80 @@ button {
     color: var(--text-light);
     font-style: italic;
 }
+
+/* --- AÑADIR AL FINAL DE style.css --- */
+
+/* Estilos previos de Perfil (Mantenlos si ya los tenías) */
+.profile-header { display: flex; align-items: center; margin-bottom: 16px; position: relative; }
+.profile-header h2 { flex-grow: 1; text-align: center; margin: 0; }
+.back-btn { position: absolute; left: -8px; color: var(--text-dark); }
+.back-btn .material-symbols-outlined { font-size: 2rem; }
+.profile-thresholds .threshold-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+.profile-thresholds .threshold-item:last-child { border-bottom: none; }
+.profile-thresholds .threshold-item span { color: var(--text-light); }
+.profile-thresholds .threshold-item strong { color: var(--dark-green); }
+
+/* --- NUEVOS ESTILOS PARA NOTIFICACIONES Y RECUPERACIÓN --- */
+
+/* Notificación Flotante (Toast) */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    z-index: 1000;
+}
+
+.toast {
+    background-color: var(--danger);
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.toast.warning {
+    background-color: #FF9800; /* Naranja para advertencias */
+    color: white;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Botón de Recuperar */
+.recovery-section {
+    border: 1px solid var(--primary-green);
+    background-color: #f1f8e9;
+}
+
+.recover-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    color: var(--white);
+    background-color: #2196F3; /* Azul */
+    border: none;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.recover-btn:hover {
+    background-color: #1976D2;
+}
+
+.recover-btn .material-symbols-outlined {
+    font-size: 1.5rem;
+}
